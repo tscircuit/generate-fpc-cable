@@ -241,9 +241,16 @@ export const trimPath = (
   const safeStart = Math.min(trimStart, total * 0.24)
   const safeEnd = Math.min(trimEnd, total * 0.24)
   const endDistance = total - safeEnd
+  const minSampleMargin = Math.min(
+    1e-6,
+    Math.max(0, endDistance - safeStart) * 0.25,
+  )
   const result = [pointAtDistance(path, distances, safeStart)]
   for (let index = 1; index < path.length - 1; index += 1) {
-    if (distances[index]! > safeStart && distances[index]! < endDistance) {
+    if (
+      distances[index]! > safeStart + minSampleMargin &&
+      distances[index]! < endDistance - minSampleMargin
+    ) {
       result.push(path[index]!)
     }
   }
